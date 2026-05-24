@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteBase /souveniria/
+
+# Hide .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [NC,L]
+
+# Redirect /index.php to /
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /souveniria/index\.php\ HTTP/
+RewriteRule ^index\.php$ /souveniria/ [R=301,L]
+
+# Redirect /shop.php to /shop
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /souveniria/shop\.php\ HTTP/
+RewriteRule ^shop\.php$ /souveniria/shop [R=301,L]
+
+# Handle admin clean URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /souveniria/admin/index\.php\ HTTP/
+RewriteRule ^admin/index\.php$ /souveniria/admin/ [R=301,L]
